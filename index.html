@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FAF8F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#241f3a" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Para Yuthzira · Con todo mi amor</title>
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Dancing+Script:wght@600;700&family=Caveat:wght@500;700&family=Quicksand:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Símbolos Vectoriales SVG (Sin emojis de texto) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cara" viewBox="0 0 48 44">
+    <path d="M7 20L9 3l13 8zM41 20L39 3 26 11z" fill="#FFC6D9" stroke="#4A4353" stroke-width="2" stroke-linejoin="round"/>
+    <ellipse cx="24" cy="27" rx="19" ry="15" fill="#FFF1A8" stroke="#4A4353" stroke-width="2"/>
+    <path d="M14 25q3-3 6 0M28 25q3-3 6 0" fill="none" stroke="#4A4353" stroke-width="2" stroke-linecap="round"/>
+    <path d="M22 30h4l-2 2.5z" fill="#FFC6D9" stroke="#FFC6D9" stroke-linejoin="round"/>
+    <ellipse cx="12" cy="31" rx="3.5" ry="2.2" fill="#FFC6D9"/>
+    <ellipse cx="36" cy="31" rx="3.5" ry="2.2" fill="#FFC6D9"/>
+    <path d="M21 34q3 3 6 0" fill="none" stroke="#4A4353" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+  
+  <symbol id="huella-svg" viewBox="0 0 24 24">
+    <path d="M12 15c-3.3 0-6 2.2-6 5 0 .5.4 1 1 1h10c.6 0 1-.5 1-1 0-2.8-2.7-5-6-5z" fill="#FFC6D9" stroke="#4A4353" stroke-width="1.2"/>
+    <circle cx="6" cy="10" r="2" fill="#FFC6D9" stroke="#4A4353" stroke-width="1"/>
+    <circle cx="10" cy="6.5" r="2" fill="#FFC6D9" stroke="#4A4353" stroke-width="1"/>
+    <circle cx="14" cy="6.5" r="2" fill="#FFC6D9" stroke="#4A4353" stroke-width="1"/>
+    <circle cx="18" cy="10" r="2" fill="#FFC6D9" stroke="#4A4353" stroke-width="1"/>
+  </symbol>
+
+  <symbol id="destello-svg" viewBox="0 0 24 24">
+    <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2z" fill="#B9E5E8" stroke="#4A4353" stroke-width="1"/>
+  </symbol>
+
+  <symbol id="sobre-svg" viewBox="0 0 64 48">
+    <rect x="2" y="6" width="60" height="36" rx="6" fill="#FFF1A8" stroke="#4A4353" stroke-width="2"/>
+    <path d="M2 8l30 22L62 8" fill="none" stroke="#4A4353" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M12 21C5 15 1 11.5 1 7a5.5 5.5 0 0 1 11-1.5A5.5 5.5 0 0 1 23 7c0 4.5-4 8-11 14z" fill="#FF94B9" stroke="#4A4353" stroke-width="1.2" transform="translate(22.4 17.6) scale(0.8)"/>
+  </symbol>
+
+  <symbol id="corazon-svg" viewBox="0 0 24 22">
+    <path d="M12 21C5 15 1 11.5 1 7a5.5 5.5 0 0 1 11-1.5A5.5 5.5 0 0 1 23 7c0 4.5-4 8-11 14z" fill="#FF94B9" stroke="#FFFFFF" stroke-width="1.5"/>
+  </symbol>
+</svg>
+
+<canvas id="bg"></canvas>
+
+<!-- Pantalla de Bienvenida -->
+<div id="intro">
+  <div class="intro-box">
+    <div class="badge-bienvenida">
+      <svg class="ico-svg"><use href="#huella-svg"/></svg>
+      <span>Para mi princesa Yuthzira</span>
+      <svg class="ico-svg"><use href="#huella-svg"/></svg>
+    </div>
+    <h1>Tengo algo especial para ti</h1>
+    <button id="abrir" aria-label="Abrir regalo">
+      <svg class="sobre-bienvenida"><use href="#sobre-svg"/></svg>
+    </button>
+    <p>Toca el sobre para abrir tu regalo</p>
+  </div>
+</div>
+
+<nav>
+  <div class="nav-tabs">
+    <button data-tab="inicio" class="active">Inicio</button>
+    <button data-tab="recuerdos">Recuerdos</button>
+    <button data-tab="galeria">Galería</button>
+    <button data-tab="carta">Carta</button>
+    <button data-tab="razones">100 Razones</button>
+  </div>
+  <button id="modo" aria-label="Cambiar modo de luz">☾</button>
+</nav>
+
+<main>
+  <!-- SECCIÓN INICIO -->
+  <section id="inicio" class="tab active">
+    <div class="card hero-rediseñado">
+      <h1 class="hero-titulo">
+        <svg class="ico-titulo" aria-hidden="true"><use href="#cara"/></svg>
+        <span>Cada día te amo más, mi estrellita</span>
+      </h1>
+
+      <div class="hero-top-badge">
+        <svg class="ico-svg"><use href="#destello-svg"/></svg>
+        <span>Nuestro Rincón Especial · Leo &amp; Yuthzira</span>
+        <svg class="ico-svg"><use href="#destello-svg"/></svg>
+      </div>
+
+      <div class="contador-wrapper">
+        <div id="cont" class="cont"></div>
+      </div>
+
+      <div class="hero-mensaje-box">
+        <p>Hola Yuthzira, te hice este pequeño detalle. Tal vez no sea una manualidad y a lo mejor no te lo esperabas, pero quería que vieras que no es que yo no quiera hacerte algo, sino que me gusta hacer las cosas que sé hacer. Me encantó hacer esto desde pensarlo, imaginarlo, hacerlo, escribir todo, escoger las fotos, la canción, todo... porque es una manera de expresar cuánto te amo. Tal vez no sea una cajita hecha por mí con fotitos y dibujitos, pero es algo en donde puedo expresarme y espero lo veas como yo lo miro.</p>
+        <p>Cada frase la escribí yo para ti, cada fotito la puse yo, y esto lo hice para que vieras cuánto te amo y tengas un lugar para ver mi amor hacia ti. Te amo Yuthzira, felices 8 meses. Mi amor por ti crece igual que este reloj, y estos gatitos somos tú y yo jijiji.</p>
+      </div>
+
+      <div class="pareja-container">
+        <svg class="pareja" viewBox="0 0 220 110" aria-hidden="true">
+          <ellipse cx="68" cy="88" rx="30" ry="22" fill="#FFF1A8" stroke="#4A4353" stroke-width="2"/>
+          <use href="#cara" x="44" y="28" width="48" height="44"/>
+          <ellipse cx="152" cy="88" rx="30" ry="22" fill="#B9E5E8" stroke="#4A4353" stroke-width="2"/>
+          <use href="#cara" x="128" y="28" width="48" height="44"/>
+          <g transform="translate(97 6) scale(1.1)">
+            <path class="corazon" d="M12 21C5 15 1 11.5 1 7a5.5 5.5 0 0 1 11-1.5A5.5 5.5 0 0 1 23 7c0 4.5-4 8-11 14z"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div id="historia">
+      <h2 class="sub">Nuestra historia</h2>
+      <ol class="linea" id="linea"></ol>
+    </div>
+  </section>
+
+  <!-- SECCIÓN RECUERDOS (VIDEOS DE 2 EN 2) -->
+  <section id="recuerdos" class="tab">
+    <h2>Nuestros recuerdos en video</h2>
+
+    <div class="card video-especial">
+      <h3>Nuestro videito Te amo</h3>
+      <video src="assets/videos/especial.mp4" controls playsinline webkit-playsinline="true"></video>
+    </div>
+
+    <div class="grid grid-videos" id="videos"></div>
+  </section>
+
+  <!-- SECCIÓN GALERÍA -->
+  <section id="galeria" class="tab">
+    <h2>Nuestra Galería</h2>
+    <div class="grid grid-fotos" id="fotos"></div>
+  </section>
+
+  <!-- SECCIÓN CARTA -->
+  <section id="carta" class="tab">
+    <div class="carta-wrap carta">
+      <p>Mi querida Yuthzira:</p>
+      <p>Te escribo esta carta para recordarte lo grande que es mi amor hacia ti y cómo tú haces que mi vida sea tan diferente. Desde que tú estás en ella todo es tan feliz y siento esa necesidad de ser mejor todos los días para amarte así como tú lo haces conmigo.</p>
+      <p>Hoy cumplimos 8 meses de novios, y siento que ha pasado tan rápido el tiempo. Creo que hemos vivido tantas cosas juntos... Yo aún recuerdo cuando apenas éramos amigos y nunca hubiera imaginado que pudieras ser la persona que más amo en mi vida. Me has vuelto loco desde antes de ser tu novio, llevo detrás de ti tanto tiempo, y que por fin estemos juntos y felices es algo que me hace tan feliz.</p>
+      <p>Me encanta la persona que eres: linda, alegre, inteligente, enojona, graciosa... pero lo que más me encanta de ti es cómo tienes la capacidad de que, tan solo con una acción, puedas cambiar completamente mi día. Eres lo que más deseo, quiero estar siempre a tu lado y seguir creando nuevos recuerdos contigo. Te amo y te he amado mucho tiempo, y jamás podré arrepentirme de haber tomado la decisión de ser un terco buscando tu amor. Si pudiera repetir todo lo que viví contigo, lo repetiría toda mi vida. He sido la persona más feliz viéndote de lejitos, y ahora que puedo mirarte al lado de mí soy más feliz, y te lo prometo que siempre voy a hacerte feliz porque eres lo más importante para mí.</p>
+      <p class="firma">Con todo mi corazón,<br>Leo</p>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 100 RAZONES -->
+  <section id="razones" class="tab">
+    <h2>100 razones por las que te amo</h2>
+    <div class="barra">
+      <button class="btn-aleatorio" id="btnAleatorio">
+        <svg class="ico-btn"><use href="#destello-svg"/></svg>
+        <span>Algo por lo que te amo hoy</span>
+      </button>
+      <div class="contador-descubiertas">
+        <svg class="ico-svg"><use href="#huella-svg"/></svg>
+        <span>Descubiertas:</span> <b id="cnt">0</b> / 100
+      </div>
+    </div>
+    <div class="grid" id="lista"></div>
+  </section>
+</main>
+
+<div id="lb"><button class="x" aria-label="Cerrar">×</button><div class="box" id="lbc"></div></div>
+
+<div id="sm" aria-hidden="true">
+  <button class="x" aria-label="Cerrar">×</button>
+  <div class="env" id="env">
+    <div class="e-back"></div>
+    <div class="e-letter">
+      <small id="smN"></small>
+      <p id="smT"></p>
+      <svg class="corazon cmini" viewBox="0 0 24 22"><path d="M12 21C5 15 1 11.5 1 7a5.5 5.5 0 0 1 11-1.5A5.5 5.5 0 0 1 23 7c0 4.5-4 8-11 14z"/></svg>
+    </div>
+    <div class="e-front"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 50,56 0,100" fill="#ffffff"/><polygon points="100,0 50,56 100,100" fill="#f5f2f8"/><polygon points="0,100 50,56 100,100" fill="#ece7f1"/><path d="M0 0L50 56L100 0M0 100L50 56L100 100" stroke="#4A4353" stroke-opacity=".14" stroke-width="1.2" fill="none" vector-effect="non-scaling-stroke"/></svg></div>
+    <div class="e-flap"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gFlap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc6d9"/><stop offset="1" stop-color="#ffdbe7"/></linearGradient></defs><polygon points="4,0 96,0 50,100" fill="url(#gFlap)"/><path d="M4 0L50 100L96 0" stroke="#fff" stroke-opacity=".8" stroke-width="1.2" fill="none" vector-effect="non-scaling-stroke"/></svg></div>
+    <svg class="corazon sello" viewBox="0 0 24 22"><path d="M12 21C5 15 1 11.5 1 7a5.5 5.5 0 0 1 11-1.5A5.5 5.5 0 0 1 23 7c0 4.5-4 8-11 14z"/></svg>
+  </div>
+</div>
+
+<div id="player" class="card">
+  <svg id="peek" viewBox="0 0 64 40" aria-hidden="true">
+    <path d="M12 22L14 3l14 11zM52 22L50 3 36 14z" fill="#FFC6D9" stroke="#4A4353" stroke-width="1.5" stroke-linejoin="round"/>
+    <ellipse cx="32" cy="28" rx="23" ry="17" fill="#FFF1A8" stroke="#4A4353" stroke-width="1.5"/>
+    <circle cx="24" cy="26" r="2.2" fill="#4A4353"/><circle cx="40" cy="26" r="2.2" fill="#4A4353"/>
+    <path d="M30 31h4l-2 2.5z" fill="#FFC6D9"/>
+    <ellipse cx="17" cy="31" rx="3.5" ry="2" fill="#FFC6D9"/>
+    <ellipse cx="47" cy="31" rx="3.5" ry="2" fill="#FFC6D9"/>
+  </svg>
+  <button id="play" aria-label="Reproducir">▶</button>
+  <div class="t">
+    <strong>Nuestra canción</strong><span class="eq"><i></i><i></i><i></i></span>
+    <input id="bar" type="range" min="0" max="100" value="0" aria-label="Progreso">
+  </div>
+  <audio id="aud" src="assets/musica/cancion.mp3" preload="metadata"></audio>
+</div>
+
+<div id="gato" title="Acaríciame" role="button" tabindex="0">
+  <svg viewBox="0 0 48 44" class="gato-widget-svg">
+    <use href="#cara"/>
+  </svg>
+</div>
+<div id="burbuja"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
